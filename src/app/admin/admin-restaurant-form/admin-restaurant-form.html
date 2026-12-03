@@ -22,7 +22,7 @@
         <option *ngFor="let c of availableCuisines()" 
                 [value]="c.name" 
                 [disabled]="!c.isActive">
-          {{ c.name }}
+          {{ c.name | titlecase }}
         </option>
       </select>
     </div>

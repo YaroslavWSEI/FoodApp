@@ -4,11 +4,12 @@ import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { OrderService } from '../../services/order.service';
 import { OrderStatus } from '../../models/order.models';
+import { OrderStatusClassPipe } from '../../pipes/order-status-class.pipe';
 
 @Component({
   selector: 'app-admin-order-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, OrderStatusClassPipe],
   templateUrl: './admin-order-list.html'
 })
 export class AdminOrderListComponent {
@@ -25,17 +26,4 @@ export class AdminOrderListComponent {
     const all = this.orderService.allOrders();
     return f ? all.filter(o => o.status === f) : all;
   });
-
-  statusClass(status: string): string {
-    const map: Record<string, string> = {
-      'Nowe': 'bg-secondary',
-      'Przyjęte': 'bg-info text-dark',
-      'W przygotowaniu': 'bg-warning text-dark',
-      'Gotowe': 'bg-primary',
-      'W dostawie': 'bg-info',
-      'Dostarczone': 'bg-success',
-      'Anulowane': 'bg-danger'
-    };
-    return map[status] ?? 'bg-secondary';
-  }
 }

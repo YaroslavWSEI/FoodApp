@@ -21,7 +21,7 @@
       <tr *ngFor="let product of filteredProducts()">
         <td>{{ product.name }}</td>
         <td>{{ getRestaurantName(product.restaurantId) }}</td>
-        <td>{{ product.price !== null ? product.price + ' PLN' : 'Brak' }}</td>
+        <td>{{ product.price !== null ? (product.price | currency:'PLN') : 'Brak' }}</td>
         <td>
           <span [style.color]="product.isActive ? 'green' : 'red'">
             {{ product.isActive ? 'Aktywny' : 'Nieaktywny' }}

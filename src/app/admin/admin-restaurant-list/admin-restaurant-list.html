@@ -30,8 +30,8 @@
     <tbody>
       <tr *ngFor="let restaurant of filteredRestaurants()">
         <td>{{ restaurant.name }}</td>
-        <td>{{ restaurant.cuisine || 'Brak' }}</td>
-        <td>{{ restaurant.rating !== null ? restaurant.rating : 'Brak' }}</td>
+        <td>{{ restaurant.cuisine ? (restaurant.cuisine | titlecase) : 'Brak' }}</td>
+        <td>{{ restaurant.rating !== null ? (restaurant.rating | number:'1.1-1') : 'Brak' }}</td>
         <td>
           <span [style.color]="restaurant.isActive ? 'green' : 'red'">
             {{ restaurant.isActive ? 'Aktywna' : 'Nieaktywna' }}

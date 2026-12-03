@@ -7,7 +7,9 @@
     
     <div class="description">{{ restaurant().description }}</div>
     <div class="info-row">
-      <div class="rating">Rating: ⭐ {{ restaurant().rating }}</div>
+      <div class="rating">
+        Rating: ⭐ {{ restaurant().rating !== null ? (restaurant().rating | number:'1.1-1') : 'Brak' }}
+      </div>
       <div class="status">
         <span [class]="'status-' + (restaurant().isActive ? 'open' : 'closed')">
           {{ restaurant().isActive ? 'Otwarte' : 'Zamknięte' }}
@@ -15,12 +17,12 @@
       </div>
     </div>
     
-    <div class="cuisine">Cuisine: {{ restaurant().cuisine }}</div>
+    <div class="cuisine">Cuisine: {{ restaurant().cuisine ? (restaurant().cuisine | titlecase) : 'Brak' }}</div>
     <div class="delivery-time">
-      Delivery Time: {{ restaurant().deliveryTimeMin }} - {{ restaurant().deliveryTimeMax }} min
+      Delivery Time: {{ restaurant().deliveryTimeMin | deliveryTime:restaurant().deliveryTimeMax }}
     </div>
     <div class="delivery-fee">
-      Delivery Fee: {{ restaurant().deliveryFee }}
+      Delivery Fee: {{ restaurant().deliveryFee | deliveryFee }}
     </div>
     
     <button class="order-button" [disabled]="!restaurant().isActive">Order Now</button>

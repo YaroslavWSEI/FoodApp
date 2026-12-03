@@ -1,3 +1,4 @@
+import { TitleCasePipe } from '@angular/common';
 import { Component, computed, inject, signal, OnInit, OnDestroy } from '@angular/core';
 import { RestCard } from '../rest-card/rest-card';
 import { Restaurant } from '../models/restaurant.models';
@@ -12,7 +13,7 @@ type SortOption = 'rating' | 'deliveryTime' | 'deliveryFee';
 @Component({
   selector: 'app-rest-list',
   standalone: true,
-  imports: [RestCard, StateViewComponent],
+  imports: [RestCard, StateViewComponent, TitleCasePipe],
   templateUrl: './rest-list.html',
   styleUrl: './rest-list.scss',
 })

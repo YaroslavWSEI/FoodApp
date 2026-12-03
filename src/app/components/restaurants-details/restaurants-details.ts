@@ -1,16 +1,18 @@
 import { Component, input, signal, OnInit, OnDestroy, inject } from '@angular/core';
 import { RestaurantsService } from '../../services/restaurants';
 import { RestaurantMenu } from '../restaurant-menu/restaurant-menu';
-import { CurrencyPipe } from '@angular/common';
+import { DecimalPipe, TitleCasePipe } from '@angular/common';
 import { Restaurant } from '../../models/restaurant.models';
 import { AsyncState, idle, loading, success, error } from '../../shared/async-state';
 import { StateViewComponent } from '../../shared/state-view/state-view';
+import { DeliveryFeePipe } from '../../pipes/delivery-fee.pipe';
+import { DeliveryTimePipe } from '../../pipes/delivery-time.pipe';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-restaurants-details',
   standalone: true,
-  imports: [RestaurantMenu, CurrencyPipe, StateViewComponent],
+  imports: [RestaurantMenu, DecimalPipe, TitleCasePipe, DeliveryFeePipe, DeliveryTimePipe, StateViewComponent],
   templateUrl: './restaurants-details.html',
   styleUrl: './restaurants-details.scss'
 })

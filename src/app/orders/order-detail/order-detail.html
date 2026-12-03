@@ -8,7 +8,7 @@
         <div class="text-muted small">{{ order()!.id }}</div>
         <div class="text-muted small">{{ order()!.createdAt | date:'dd.MM.yyyy HH:mm' }}</div>
       </div>
-      <span class="badge fs-6" [class]="statusClass(order()!.status)">{{ order()!.status }}</span>
+      <span class="badge fs-6" [class]="order()!.status | orderStatusClass">{{ order()!.status }}</span>
     </div>
 
     @if (isAdmin()) {

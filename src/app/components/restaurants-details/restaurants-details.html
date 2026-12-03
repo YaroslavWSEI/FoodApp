@@ -7,10 +7,10 @@
       <h2>{{ rest.name }}</h2>
       <p>{{ rest.description }}</p>
       <div class="d-flex flex-wrap gap-3 text-muted small mb-3">
-        <span>⭐ {{ rest.rating }}</span>
-        <span>🕐 {{ rest.deliveryTimeMin }}–{{ rest.deliveryTimeMax }} min</span>
-        <span>🚚 {{ rest.deliveryFee | currency:'PLN' }}</span>
-        <span>Kuchnia: {{ rest.cuisine }}</span>
+        <span>⭐ {{ rest.rating !== null ? (rest.rating | number:'1.1-1') : 'Brak' }}</span>
+        <span>🕐 {{ rest.deliveryTimeMin | deliveryTime:rest.deliveryTimeMax }}</span>
+        <span>🚚 {{ rest.deliveryFee | deliveryFee }}</span>
+        <span>Kuchnia: {{ rest.cuisine ? (rest.cuisine | titlecase) : 'Brak' }}</span>
         <span [class]="rest.isActive ? 'text-success' : 'text-danger'">{{ rest.isActive ? 'Otwarte' : 'Zamknięte' }}</span>
       </div>
       <app-restaurant-menu [id]="rest.id" />

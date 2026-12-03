@@ -31,7 +31,7 @@
             <td class="small">{{ order.userId }}</td>
             <td>{{ order.createdAt | date:'dd.MM.yyyy HH:mm' }}</td>
             <td>{{ order.total | currency:'PLN' }}</td>
-            <td><span class="badge" [class]="statusClass(order.status)">{{ order.status }}</span></td>
+            <td><span class="badge" [class]="order.status | orderStatusClass">{{ order.status }}</span></td>
             <td><a [routerLink]="['/orders', order.id]" class="btn btn-sm btn-outline-primary">Szczegóły</a></td>
           </tr>
         }

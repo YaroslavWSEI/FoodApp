@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { OrderService } from '../../services/order.service';
 import { AuthService } from '../../services/auth.service';
+import { OrderStatusClassPipe } from '../../pipes/order-status-class.pipe';
 
 @Component({
   selector: 'app-order-list',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, OrderStatusClassPipe],
   templateUrl: './order-list.html'
 })
 export class OrderListComponent {
@@ -22,17 +23,4 @@ export class OrderListComponent {
     if (user.role === 'admin') return this.orderService.allOrders();
     return this.orderService.getOrdersByUser(user.id);
   });
-
-  statusClass(status: string): string {
-    const map: Record<string, string> = {
-      'Nowe': 'bg-secondary',
-      'Przyjęte': 'bg-info text-dark',
-      'W przygotowaniu': 'bg-warning text-dark',
-      'Gotowe': 'bg-primary',
-      'W dostawie': 'bg-info',
-      'Dostarczone': 'bg-success',
-      'Anulowane': 'bg-danger'
-    };
-    return map[status] ?? 'bg-secondary';
-  }
 }

@@ -4,7 +4,7 @@
       <div class="card shadow-sm">
         <div class="card-body p-4">
           <h2 class="card-title mb-1">Mój profil</h2>
-          <p class="text-muted mb-4">Rola: <span class="badge bg-secondary">{{ auth.currentUser()?.role }}</span></p>
+          <p class="text-muted mb-4">Rola: <span class="badge bg-secondary">{{ auth.currentUser()?.role | titlecase }}</span></p>
           @if (errorMessage()) {
             <div class="alert alert-danger">{{ errorMessage() }}</div>
           }

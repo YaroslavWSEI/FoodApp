@@ -6,7 +6,7 @@
 
     <select class="form-select w-auto" [value]="selectedCuisine()" (change)="onCuisineChange($event)">
       @for (cuisine of cuisines(); track cuisine) {
-        <option [value]="cuisine">{{ cuisine === 'All' ? 'Wszystkie' : cuisine }}</option>
+        <option [value]="cuisine">{{ cuisine === 'All' ? 'Wszystkie' : (cuisine | titlecase) }}</option>
       }
     </select>
 

@@ -1,6 +1,9 @@
+import { DecimalPipe, TitleCasePipe } from '@angular/common';
 import { Component, model, signal } from '@angular/core';
 import { form } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
+import { DeliveryFeePipe } from '../pipes/delivery-fee.pipe';
+import { DeliveryTimePipe } from '../pipes/delivery-time.pipe';
 
 type Restaurant = {
     id: number;
@@ -19,7 +22,7 @@ type Restaurant = {
 @Component({
   selector: 'app-rest-card',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, DecimalPipe, TitleCasePipe, DeliveryFeePipe, DeliveryTimePipe],
   templateUrl: './rest-card.html',
   styleUrl: './rest-card.scss',
 })

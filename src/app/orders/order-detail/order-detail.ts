@@ -5,11 +5,12 @@ import { FormsModule } from '@angular/forms';
 import { OrderService } from '../../services/order.service';
 import { AuthService } from '../../services/auth.service';
 import { Order, OrderStatus } from '../../models/order.models';
+import { OrderStatusClassPipe } from '../../pipes/order-status-class.pipe';
 
 @Component({
   selector: 'app-order-detail',
   standalone: true,
-  imports: [CommonModule, CurrencyPipe, DatePipe, RouterModule, FormsModule],
+  imports: [CommonModule, CurrencyPipe, DatePipe, RouterModule, FormsModule, OrderStatusClassPipe],
   templateUrl: './order-detail.html'
 })
 export class OrderDetailComponent implements OnInit {
@@ -34,18 +35,5 @@ export class OrderDetailComponent implements OnInit {
     if (!o) return;
     this.orderService.updateStatus(o.id, status as OrderStatus);
     this.order.set(this.orderService.getById(o.id));
-  }
-
-  statusClass(status: string): string {
-    const map: Record<string, string> = {
-      'Nowe': 'bg-secondary',
-      'Przyjęte': 'bg-info text-dark',
-      'W przygotowaniu': 'bg-warning text-dark',
-      'Gotowe': 'bg-primary',
-      'W dostawie': 'bg-info',
-      'Dostarczone': 'bg-success',
-      'Anulowane': 'bg-danger'
-    };
-    return map[status] ?? 'bg-secondary';
   }
 }
